@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahil Rohail — Software Engineer & Full-Stack Developer</title>
+
+  <!-- Google Fonts: Clean UI aur Code font ke liye -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- External CSS File Link -->
+  <link rel="stylesheet" href="Portfolio.css" />
+</head>
+<body>
+
+  <!-- ================= NAVBAR (Top Menu) ================= -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <!-- Brand Logo & Name -->
+      <a href="#" class="brand">
+        <img id="nav-avatar" src="Sahil_ROhail_2.png" alt="Sahil Rohail" class="nav-avatar" />
+        <div class="brand-text">
+          <span class="brand-name">Sahil Rohail</span>
+          <span class="brand-sub">SOFTWARE ENGINEER</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="nav-links" id="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <!-- Right Side Buttons: Theme Toggle & Hire Button -->
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" title="Switch Light/Dark Mode" aria-label="Toggle Theme">
+          🌙
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm">Hire / Connect</a>
+        <button id="mobile-menu-btn" class="mobile-toggle" aria-label="Open Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION (Main Intro) ================= -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      
+      <!-- Left Side: Text & Buttons -->
+      <div class="hero-content">
+        <div class="status-pill">
+          <span class="dot"></span> Available for Projects & Collaborations
+        </div>
+
+        <h1 class="hero-title">
+          Hi, I'm <span class="accent-text" id="hero-name">Sahil Rohail</span>
+        </h1>
+
+        <!-- Dynamic Typing Role (JavaScript se change hota rahega) -->
+        <div class="typing-line">
+          <span class="prompt">&gt;</span>
+          <span id="typed-role">Software Engineering Student</span>
+          <span class="cursor">|</span>
+        </div>
+
+        <p class="hero-bio" id="hero-bio">
+          <!-- Yeh text script.js ke PORTFOLIO_CONFIG se aayega -->
+        </p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">Explore Projects</a>
+          <button id="copy-email-btn" class="btn btn-outline">
+            📋 <span id="hero-email-text">sahilrohail40@gmail.com</span>
+          </button>
+        </div>
+
+        <!-- Social Links Row -->
+        <div class="social-row" id="hero-socials"></div>
+      </div>
+
+      <!-- Right Side: Circular Emblem Image -->
+      <div class="hero-visual">
+        <div class="emblem-wrapper">
+          <div class="orbit-ring"></div>
+          <div class="emblem-circle">
+            <!-- HERO IMAGE: Agar image change karni ho to src="..." badal dein -->
+            <img id="hero-image" src="Sahil_ROhail_2.png" alt="Sahil Rohail Software Engineer" />
+          </div>
+        </div>
+      </div>
+      <a href="Sahil_Rohail_CV.pdf" download class="btn btn-outline">Download CV</a>
+
+    </div>
+  </section>
+
+  <!-- ================= ABOUT SECTION ================= -->
+  <section class="section" id="about">
+    <div class="container about-grid">
+      
+      <!-- Left Side: Portrait Photo Card -->
+      <div class="about-photo-card">
+        <!-- ABOUT IMAGE: Agar image change karni ho to src="..." badal dein -->
+        <img id="about-image" src="myPhoto_2.jpeg" alt="Sahil Rohail Portrait" />
+        <div class="photo-badge">Software Engineering Student</div>
+      </div>
+
+      <!-- Right Side: About Text & Highlights -->
+      <div class="about-content">
+        <span class="section-tag">ABOUT ME</span>
+        <h2 class="section-title">Turning Logic into Real-World Software</h2>
+        <p id="about-description" class="about-text">
+          <!-- Yeh text script.js se load hoga -->
+        </p>
+
+        <div class="info-cards">
+          <div class="info-box">
+            <h4>🎓 Education</h4>
+            <p>BS Software Engineering (Currently Studying)</p>
+          </div>
+          <div class="info-box">
+            <h4>💡 Core Focus</h4>
+            <p>Java OOP, Full-Stack Web, AI Chatbots & E-Commerce</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SKILLS SECTION ================= -->
+  <section class="section alt-bg" id="skills">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">TECHNICAL ARSENAL</span>
+        <h2 class="section-title">Languages, Frameworks & Tools</h2>
+      </div>
+
+      <!-- Skills cards JavaScript ke zariye yahan render honge -->
+      <div class="skills-grid" id="skills-container"></div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS SECTION ================= -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">PORTFOLIO</span>
+        <h2 class="section-title">Featured Projects</h2>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="filter-bar" id="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="fullstack">Full-Stack & Java</button>
+        <button class="filter-btn" data-filter="frontend">Frontend Web</button>
+        <button class="filter-btn" data-filter="ai">AI & Core Programming</button>
+      </div>
+
+      <!-- Project Cards JavaScript se yahan render honge -->
+      <div class="projects-grid" id="projects-container"></div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT SECTION ================= -->
+  <section class="section alt-bg" id="contact">
+    <div class="container contact-grid">
+      <div>
+        <span class="section-tag">GET IN TOUCH</span>
+        <h2 class="section-title">Let's Build Something Great Together</h2>
+        <p class="contact-sub">
+          Have a project idea, collaboration, or internship opportunity? Reach out directly via email or social media.
+        </p>
+
+        <div class="contact-details">
+          <p><strong>Email:</strong> <a href="mailto:sahilrohail40@gmail.com">sahilrohail40@gmail.com</a></p>
+          <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/sahil-rohail" target="_blank">linkedin.com/in/sahil-rohail</a></p>
+          <p><strong>GitHub:</strong> <a href="https://github.com/sahilrohail" target="_blank">github.com/sahilrohail</a></p>
+          <p><strong>X (Twitter):</strong> <a href="https://x.com/sahilrohail40" target="_blank">@sahilrohail40</a></p>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <form class="contact-form" id="contact-form">
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <textarea rows="4" placeholder="Your Message..." required></textarea>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Sahil Rohail. Built with HTML5, CSS3 & Vanilla JS.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification (Email copy hone par message dikhane ke liye) -->
+  <div id="toast" class="toast">Copied to clipboard!</div>
+
+  <!-- External JavaScript File Link -->
+  <script src="Portfolio.js"></script>
+</body>
+</html>
