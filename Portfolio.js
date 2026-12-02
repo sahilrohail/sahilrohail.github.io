@@ -1,16 +1,15 @@
 /* =========================================================================
-   EASY EDIT SECTION (Yahan se apni Images, Bio, Skills, aur Projects badlein)
+   1. PORTFOLIO CONFIGURATION (Update your images, bio, skills & projects here)
    ========================================================================= */
 const PORTFOLIO_CONFIG = {
   name: "Sahil Rohail",
   email: "sahilrohail40@gmail.com",
 
-  // IMAGES PATH: Agar aap nayi image lagana chahein to us file ko folder mein
-  // rakhein aur yahan sirf uska file name likh dein:
+  // Image filenames (Must match exact file names in your project folder)
   heroImage: "Sahil_ROhail.png",
   aboutImage: "myPhoto.jpeg",
 
-  // Typing animation mein chalne wale titles:
+  // Rotating titles displayed in the hero typewriter animation
   roles: [
     "Software Engineering Student",
     "Java & OOP Developer",
@@ -22,42 +21,42 @@ const PORTFOLIO_CONFIG = {
     "Passionate Software Engineering student and Full-Stack & Java Developer crafting responsive web applications, robust object-oriented desktop systems, and intelligent AI automation chatbots.",
 
   aboutDescription:
-    "I am currently pursuing my degree in Software Engineering with hands-on experience in Object-Oriented Programming (Java & C++), modern Frontend Web Development (HTML5, CSS3, JavaScript, ReactJS), and Python. From building desktop GUI portals like a Library Management System to cloning e-commerce interfaces and developing AI chatbots, I enjoy turning complex problems into clean, user-friendly software.",
+    "I am currently pursuing my BS in Software Engineering at the University of Sindh with hands-on experience in Object-Oriented Programming (Java & C++), modern Frontend Web Development (HTML5, CSS3, JavaScript, ReactJS), and Python. From building desktop GUI portals like a Library Management System to cloning e-commerce interfaces and developing AI chatbots, I enjoy turning complex problems into clean, user-friendly software.",
 
-  // Social Media Links:
+  // Social media profiles
   socials: [
     { label: "GitHub", url: "https://github.com/sahilrohail" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/sahil-rohail" },
     { label: "X (Twitter)", url: "https://x.com/sahilrohail40" }
   ],
 
-  // Skills Categories:
+  // Technical skill categories
   skills: [
     {
       title: "Core Languages & OOP",
-      description: "Strong foundation in Object-Oriented Programming, data structures, and problem solving.",
+      description: "Strong foundation in Object-Oriented Programming, data structures, and algorithmic problem solving.",
       items: ["Java", "C++", "Python", "OOP Concepts"]
     },
     {
       title: "Frontend Web Development",
-      description: "Building clean, responsive, and modern user interfaces for all screen sizes.",
+      description: "Building clean, responsive, and accessible user interfaces across all screen sizes.",
       items: ["HTML5", "CSS3", "JavaScript (ES6+)", "ReactJS"]
     },
     {
       title: "Systems, AI & E-Commerce",
-      description: "Developing full-stack portals, desktop GUI software, and automated workflows.",
+      description: "Developing full-stack portals, desktop GUI software, and automated AI workflows.",
       items: ["Java Swing / GUI", "LMS Portals", "AI Chatbots", "E-Commerce Concepts"]
     }
   ],
 
-  // Projects List (Naya project add karne ke liye ek aur { ... } block copy karein):
+  // Featured projects list (Duplicate a block to add a new project)
   projects: [
     {
       title: "Library Management System (LMS)",
       category: "fullstack",
       status: "Completed",
       description:
-        "Full-stack desktop application built with Java and GUI featuring book inventory tracking, student issue/return records, and OOP architecture.",
+        "Full-stack desktop application built with Java and GUI featuring book inventory tracking, student issue/return records, and clean OOP architecture.",
       tech: ["Java", "OOP", "Java GUI", "Database"]
     },
     {
@@ -81,45 +80,54 @@ const PORTFOLIO_CONFIG = {
       category: "ai",
       status: "Completed",
       description:
-        "Collection of structured console applications implementing algorithms, file handling, and OOP principles in C++ and Java.",
+        "Collection of structured console applications implementing core algorithms, file handling, and OOP principles in C++ and Java.",
       tech: ["C++", "Java", "Algorithms", "OOP"]
     }
   ]
 };
 
 /* =========================================================================
-   WEBSITE LOGIC (Is hisse ko chherne ki zaroorat nahi hai)
+   2. CORE APPLICATION LOGIC
    ========================================================================= */
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Set Images & Basic Info
+  // 1. Populate Profile Images & Text Content
+  const setText = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  };
+
   document.getElementById("nav-avatar").src = PORTFOLIO_CONFIG.heroImage;
   document.getElementById("hero-image").src = PORTFOLIO_CONFIG.heroImage;
   document.getElementById("about-image").src = PORTFOLIO_CONFIG.aboutImage;
-  document.getElementById("hero-name").textContent = PORTFOLIO_CONFIG.name;
-  document.getElementById("hero-bio").textContent = PORTFOLIO_CONFIG.heroBio;
-  document.getElementById("about-description").textContent = PORTFOLIO_CONFIG.aboutDescription;
-  document.getElementById("hero-email-text").textContent = PORTFOLIO_CONFIG.email;
-  document.getElementById("year").textContent = new Date().getFullYear();
+
+  setText("hero-name", PORTFOLIO_CONFIG.name);
+  setText("hero-bio", PORTFOLIO_CONFIG.heroBio);
+  setText("about-description", PORTFOLIO_CONFIG.aboutDescription);
+  setText("hero-email-text", PORTFOLIO_CONFIG.email);
+  setText("year", new Date().getFullYear());
 
   // 2. Render Social Links
   const socialContainer = document.getElementById("hero-socials");
   PORTFOLIO_CONFIG.socials.forEach((soc) => {
-    const a = document.createElement("a");
-    a.href = soc.url;
-    a.target = "_blank";
-    a.className = "social-chip";
-    a.textContent = soc.label;
-    socialContainer.appendChild(a);
+    const link = document.createElement("a");
+    link.href = soc.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "social-chip";
+    link.textContent = soc.label;
+    socialContainer.appendChild(link);
   });
 
-  // 3. Render Skills Cards
+  // 3. Render Skill Cards
   const skillsContainer = document.getElementById("skills-container");
   PORTFOLIO_CONFIG.skills.forEach((skill) => {
     const card = document.createElement("div");
     card.className = "card";
     card.innerHTML = `
-      <h3>${skill.title}</h3>
-      <p>${skill.description}</p>
+      <div>
+        <h3>${skill.title}</h3>
+        <p>${skill.description}</p>
+      </div>
       <div class="tags">
         ${skill.items.map((item) => `<span class="tag">${item}</span>`).join("")}
       </div>
@@ -127,28 +135,32 @@ document.addEventListener("DOMContentLoaded", () => {
     skillsContainer.appendChild(card);
   });
 
-  // 4. Render & Filter Projects
+  // 4. Render & Filter Project Cards
   const projectsContainer = document.getElementById("projects-container");
+
   function renderProjects(filter = "all") {
     projectsContainer.innerHTML = "";
-    const filtered =
+    const filteredProjects =
       filter === "all"
         ? PORTFOLIO_CONFIG.projects
-        : PORTFOLIO_CONFIG.projects.filter((p) => p.category === filter);
+        : PORTFOLIO_CONFIG.projects.filter((project) => project.category === filter);
 
-    filtered.forEach((proj) => {
-      const badge =
+    filteredProjects.forEach((proj) => {
+      const statusBadge =
         proj.status === "Currently Building"
           ? `<span class="badge-live">⚡ ${proj.status}</span>`
           : "";
+
       const card = document.createElement("div");
       card.className = "card";
       card.innerHTML = `
-        ${badge}
-        <h3>${proj.title}</h3>
-        <p>${proj.description}</p>
+        <div>
+          ${statusBadge}
+          <h3>${proj.title}</h3>
+          <p>${proj.description}</p>
+        </div>
         <div class="tags">
-          ${proj.tech.map((t) => `<span class="tag">${t}</span>`).join("")}
+          ${proj.tech.map((techItem) => `<span class="tag">${techItem}</span>`).join("")}
         </div>
       `;
       projectsContainer.appendChild(card);
@@ -156,12 +168,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   renderProjects();
 
-  // Filter Button Clicks
-  document.querySelectorAll(".filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderProjects(btn.dataset.filter);
+  // Handle Category Filter Buttons
+  document.querySelectorAll(".filter-btn").forEach((button) => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach((btn) => btn.classList.remove("active"));
+      button.classList.add("active");
+      renderProjects(button.dataset.filter);
     });
   });
 
@@ -171,54 +183,87 @@ document.addEventListener("DOMContentLoaded", () => {
   let isDeleting = false;
   const typedElement = document.getElementById("typed-role");
 
-  function typeEffect() {
+  function runTypewriter() {
     const currentRole = PORTFOLIO_CONFIG.roles[roleIndex];
     typedElement.textContent = currentRole.substring(0, charIndex);
 
     if (!isDeleting && charIndex < currentRole.length) {
       charIndex++;
-      setTimeout(typeEffect, 80);
+      setTimeout(runTypewriter, 80);
     } else if (isDeleting && charIndex > 0) {
       charIndex--;
-      setTimeout(typeEffect, 45);
+      setTimeout(runTypewriter, 45);
     } else {
       isDeleting = !isDeleting;
-      if (!isDeleting) roleIndex = (roleIndex + 1) % PORTFOLIO_CONFIG.roles.length;
-      setTimeout(typeEffect, isDeleting ? 1200 : 300);
+      if (!isDeleting) {
+        roleIndex = (roleIndex + 1) % PORTFOLIO_CONFIG.roles.length;
+      }
+      setTimeout(runTypewriter, isDeleting ? 1200 : 300);
     }
   }
-  typeEffect();
+  runTypewriter();
 
-  // 6. Dark / Light Theme Toggle
+  // 6. Dark / Light Theme Toggle (With LocalStorage Persistence)
+  const htmlEl = document.documentElement;
   const themeBtn = document.getElementById("theme-toggle");
+
+  // Load saved theme if available
+  const savedTheme = localStorage.getItem("portfolio-theme") || "light";
+  htmlEl.setAttribute("data-theme", savedTheme);
+  themeBtn.textContent = savedTheme === "dark" ? "☀️" : "🌙";
+
   themeBtn.addEventListener("click", () => {
-    const html = document.documentElement;
-    const isDark = html.getAttribute("data-theme") === "dark";
-    html.setAttribute("data-theme", isDark ? "light" : "dark");
-    themeBtn.textContent = isDark ? "🌙" : "☀️";
+    const isDark = htmlEl.getAttribute("data-theme") === "dark";
+    const nextTheme = isDark ? "light" : "dark";
+    htmlEl.setAttribute("data-theme", nextTheme);
+    localStorage.setItem("portfolio-theme", nextTheme);
+    themeBtn.textContent = nextTheme === "dark" ? "☀️" : "🌙";
   });
 
-  // 7. Copy Email Button & Toast
+  // 7. Toast Notification & Clipboard Copy
   const toast = document.getElementById("toast");
-  function showToast(msg) {
-    toast.textContent = msg;
+  let toastTimer;
+
+  function showToast(message) {
+    clearTimeout(toastTimer);
+    toast.textContent = message;
     toast.classList.add("show");
-    setTimeout(() => toast.classList.remove("show"), 2500);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
   }
 
-  document.getElementById("copy-email-btn").addEventListener("click", () => {
-    navigator.clipboard.writeText(PORTFOLIO_CONFIG.email);
-    showToast("Email copied: " + PORTFOLIO_CONFIG.email);
+  document.getElementById("copy-email-btn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(PORTFOLIO_CONFIG.email);
+      showToast("Email copied: " + PORTFOLIO_CONFIG.email);
+    } catch {
+      showToast("Email: " + PORTFOLIO_CONFIG.email);
+    }
   });
 
-  // 8. Mobile Menu & Contact Form
+  // 8. Mobile Navigation Menu
+  const navLinks = document.getElementById("nav-links");
   document.getElementById("mobile-menu-btn").addEventListener("click", () => {
-    document.getElementById("nav-links").classList.toggle("open");
+    navLinks.classList.toggle("open");
   });
 
+  // Auto-close mobile menu when a link is clicked
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => navLinks.classList.remove("open"));
+  });
+
+  // 9. Contact Form Submission (Opens pre-filled email client)
   document.getElementById("contact-form").addEventListener("submit", (e) => {
     e.preventDefault();
-    showToast("Message sent! Sahil will get back to you soon.");
+    const formData = new FormData(e.target);
+    const senderName = formData.get("name");
+    const senderEmail = formData.get("email");
+    const messageBody = formData.get("message");
+
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${senderName}`);
+    const body = encodeURIComponent(`Name: ${senderName}\nEmail: ${senderEmail}\n\nMessage:\n${messageBody}`);
+
+    showToast("Opening your email app to send message...");
+    window.location.href = `mailto:${PORTFOLIO_CONFIG.email}?subject=${subject}&body=${body}`;
     e.target.reset();
   });
 });
