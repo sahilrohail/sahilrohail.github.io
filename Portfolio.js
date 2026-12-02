@@ -251,19 +251,34 @@ document.addEventListener("DOMContentLoaded", () => {
     link.addEventListener("click", () => navLinks.classList.remove("open"));
   });
 
-  // 9. Contact Form Submission (Opens pre-filled email client)
-  document.getElementById("contact-form").addEventListener("submit", (e) => {
+// 9. Contact Form Submission (Sends directly to Gmail via Web3Forms)
+  document.getElementById("contact-form").addEventListener("submit", async (e) => {
     e.preventDefault();
+    const submitBtn = document.getElementById("submit-btn");
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = "Sending...";
+    submitBtn.disabled = true;
+
     const formData = new FormData(e.target);
-    const senderName = formData.get("name");
-    const senderEmail = formData.get("email");
-    const messageBody = formData.get("message");
 
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${senderName}`);
-    const body = encodeURIComponent(`Name: ${senderName}\nEmail: ${senderEmail}\n\nMessage:\n${messageBody}`);
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      });
+      const result = await response.json();
 
-    showToast("Opening your email app to send message...");
-    window.location.href = `mailto:${PORTFOLIO_CONFIG.email}?subject=${subject}&body=${body}`;
-    e.target.reset();
+      if (result.success) {
+        showToast("Message sent! Sahil will reply soon.");
+        e.target.reset();
+      } else {
+        showToast("Something went wrong. Please email directly.");
+      }
+    } catch {
+      showToast("Network error. Please try again.");
+    } finally {
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
+    }
   });
 });
