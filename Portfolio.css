@@ -38,7 +38,8 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; overflow-x: hidden; }
+img { max-width: 100%; }
 
 body {
   font-family: 'Inter', Arial, sans-serif;
@@ -84,7 +85,7 @@ body {
 }
 .nav-hire:hover { transform: translateY(-2px); }
 .icon-btn, .mobile-toggle {
-  height: 38px; padding: 0 14px; border-radius: 10px;
+  min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 10px;
   border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main);
   font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: var(--transition);
 }
@@ -306,4 +307,39 @@ body {
   .info-cards { grid-template-columns: 1fr; }
   .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
   .hero-cta .btn { flex: 1 1 42%; }
+}
+
+
+/* Mobile friendly fixes */
+#theme-toggle { font-size: 1.15rem; line-height: 1; }
+@media (max-width: 680px) {
+  body { font-size: 16px; }
+  .container { padding: 0 18px; }
+  .section { padding: 56px 0; }
+  .hero { padding: 40px 0 56px; }
+  .emblem-wrapper { width: 190px; height: 190px; max-width: 70vw; max-height: 70vw; }
+  .badge-top { right: 0; }
+  .badge-bottom { left: 0; }
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .hero-cta .btn, .contact-quick-actions .btn { width: 100%; min-height: 48px; flex: none; }
+  .btn, .filter-btn, .social-chip { min-height: 48px; }
+  .filter-btn { padding: 10px 16px; }
+  .nav-links { gap: 4px; padding: 14px 18px 18px; max-height: calc(100vh - 74px); overflow-y: auto; }
+  .nav-links a { display: block; padding: 12px 6px; font-size: 1rem; }
+  .mobile-toggle { min-height: 44px; padding: 0 16px; }
+  .skills-grid, .projects-grid, .services-grid, .process-grid { grid-template-columns: 1fr; }
+  .card, .service-card, .process-card, .timeline-item { padding: 20px 18px; }
+  .project-actions { flex-direction: column; }
+  .project-actions .btn { width: 100%; min-height: 48px; }
+  .contact-form { padding: 22px 18px; }
+  .contact-form input, .contact-form textarea { font-size: 16px; min-height: 48px; }
+  .modal-card { padding: 24px 18px; max-height: 90vh; overflow-y: auto; }
+  .modal-actions .btn { width: 100%; min-height: 48px; }
+  .whatsapp-float { width: 52px; height: 52px; right: 16px; bottom: 16px; }
+  .toast { right: 16px; left: 16px; bottom: 80px; text-align: center; }
+  .footer { padding-bottom: 90px; }
+}
+@media (max-width: 380px) {
+  .brand-sub { display: none; }
+  .emblem-wrapper { width: 165px; height: 165px; }
 }

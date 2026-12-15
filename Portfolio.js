@@ -315,7 +315,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("portfolio-theme", theme);
-    themeBtn.textContent = theme === "dark" ? "Light" : "Dark";
+    themeBtn.textContent = theme === "dark" ? "🌙" : "☀️"; // moon in dark, sun in light
   }
   applyTheme(localStorage.getItem("portfolio-theme") || "dark");
   themeBtn.addEventListener("click", () => {
