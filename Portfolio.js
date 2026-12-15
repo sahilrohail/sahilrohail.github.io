@@ -56,6 +56,10 @@ const PORTFOLIO_DATA = {
       category: "java",
       categoryLabel: "Java & OOP",
       image: "assets/project-lms.png",
+      image: "assets/project-amazon.png",
+      image: "assets/project-chatbot.png",
+      image: "assets/project-java-suite.png",
+      icon: "☕",
       description: "Object-oriented Java desktop application built in Eclipse for managing book records, student borrowing and returns, and library inventory.",
       tech: ["Java", "OOP", "Eclipse"],
       liveUrl: "",
@@ -65,7 +69,7 @@ const PORTFOLIO_DATA = {
       title: "Amazon E-Commerce Frontend Clone",
       category: "frontend",
       categoryLabel: "Frontend Web",
-      image: "assets/project-amazon.png",
+      icon: "🌐",
       description: "Responsive storefront clone recreating Amazon's navigation header, category grid and product showcase cards using semantic HTML and CSS.",
       tech: ["HTML", "CSS", "Responsive Design"],
       liveUrl: "",
@@ -75,7 +79,7 @@ const PORTFOLIO_DATA = {
       title: "AI Automation Chatbot Prototype",
       category: "ai",
       categoryLabel: "AI & Programming",
-      image: "assets/project-chatbot.png",
+      icon: "🤖",
       description: "Conversational assistant prototype built to handle common customer inquiries and automate repetitive response workflows.",
       tech: ["JavaScript", "HTML", "CSS", "Problem Solving"],
       liveUrl: "",
@@ -85,7 +89,7 @@ const PORTFOLIO_DATA = {
       title: "Java & OOP Core Program Suite",
       category: "java",
       categoryLabel: "Java & OOP",
-      image: "assets/project-java-suite.png",
+      icon: "☕",
       description: "Structured collection of Java programs demonstrating classes, inheritance, polymorphism, file handling and algorithmic problem solving.",
       tech: ["Java", "OOP", "Problem Solving", "Git"],
       liveUrl: "",
@@ -221,18 +225,17 @@ document.addEventListener("DOMContentLoaded", () => {
         ? `<a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live Demo</a>`
         : `<button type="button" class="btn btn-primary preview-btn">Live Demo</button>`;
 
+      // Project image on gradient header (icon shows if image is missing)
       card.innerHTML = `
-        <div class="project-thumb">
-          <img src="${proj.image}" alt="${proj.title} screenshot" loading="lazy" decoding="async"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-          <div class="project-thumb-placeholder" style="display:none;"><span>${proj.categoryLabel}</span></div>
+        <div class="project-thumb project-thumb-${proj.category}">
+          <span class="project-icon" aria-hidden="true">${proj.icon}</span>
+          <span class="project-thumb-label">${proj.categoryLabel}</span>
+          <img src="${proj.image}" alt="${proj.title}" loading="lazy" decoding="async" onerror="this.remove()" />
         </div>
         <div class="project-body">
-          <div>
-            <h3>${proj.title}</h3>
-            <p>${proj.description}</p>
-          </div>
-          <div>
+          <h3>${proj.title}</h3>
+          <p class="project-desc">${proj.description}</p>
+          <div class="project-footer">
             <div class="tags">${proj.tech.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
             <div class="project-actions">
               ${liveBtn}
@@ -252,8 +255,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll(".filter-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
       btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
       renderProjects(btn.dataset.filter);
     });
   });
