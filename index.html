@@ -1,223 +1,301 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sahil Rohail</title>
-  <meta name="description" content="Official portfolio of Sahil Rohail, Software Engineering student specializing in Java OOP, Full-Stack Web Development, and AI solutions." />
+  <title>Sahil Rohail — Freelance Web Developer & Software Engineer</title>
+  <meta name="description" content="Portfolio of Sahil Rohail, BS Software Engineering student at University of Sindh. I build fast, modern, responsive websites for businesses, restaurants, gyms, and professionals." />
+  <meta name="author" content="Sahil Rohail" />
 
-  <!-- Open Graph Meta Tags (For LinkedIn & WhatsApp Link Previews) -->
-  <meta property="og:title" content="Sahil Rohail" />
-  <meta property="og:description" content="Explore my software engineering projects, technical skills, and resume." />
+  <!-- Link preview -->
+  <meta property="og:title" content="Sahil Rohail — Web Developer & Software Engineer" />
+  <meta property="og:description" content="Custom, mobile-friendly websites with direct WhatsApp integration for local businesses, gyms, restaurants, and personal brands." />
+  <meta property="og:image" content="https://sahilrohail.github.io/Sahil_ROhail.png" />
   <meta property="og:url" content="https://sahilrohail.github.io/" />
   <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Custom Browser Tab Favicon (SR Monogram) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='67' font-family='sans-serif' font-size='48' font-weight='bold' fill='white' text-anchor='middle'>SR</text></svg>" />
-
-  <!-- Google Fonts: Plus Jakarta Sans (UI) & JetBrains Mono (Code) -->
+  <link rel="icon" type="image/png" href="Sahil_ROhail.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- External Stylesheet -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="Portfolio.css" />
 </head>
 <body>
 
-  <!-- ================= NAVBAR ================= -->
-  <header class="navbar">
+  <!-- Navbar -->
+  <header class="navbar" id="top">
     <div class="container nav-container">
-      <!-- Brand Logo & Title -->
       <a href="#home" class="brand">
         <img id="nav-avatar" src="Sahil_ROhail.png" alt="Sahil Rohail" class="nav-avatar" />
-        <div class="brand-text">
+        <span class="brand-text">
           <span class="brand-name">Sahil Rohail</span>
-          <span class="brand-sub">SOFTWARE ENGINEER</span>
-        </div>
+          <span class="brand-sub">WEB DEVELOPER</span>
+        </span>
       </a>
 
-      <!-- Primary Navigation Links -->
-      <nav class="nav-links" id="nav-links" aria-label="Main Navigation">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#contact" class="nav-link">Contact</a>
       </nav>
 
-      <!-- Action Buttons: Theme Switcher, Hire CTA & Mobile Toggle -->
       <div class="nav-actions">
-        <button id="theme-toggle" class="icon-btn" title="Switch Light/Dark Mode" aria-label="Toggle Color Theme">
-          🌙
-        </button>
-        <a href="#contact" class="btn btn-primary btn-sm">Hire / Connect</a>
-        <button id="mobile-menu-btn" class="mobile-toggle" aria-label="Open Navigation Menu">☰</button>
+        <a class="nav-hire" href="#contact">Hire Me</a>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch light / dark mode">Light</button>
+        <button type="button" id="mobile-menu-btn" class="mobile-toggle" aria-label="Open navigation menu" aria-expanded="false">Menu</button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- ================= HERO SECTION ================= -->
+
+    <!-- Hero -->
     <section class="hero" id="home">
+      <div class="hero-glow glow-one"></div>
+      <div class="hero-glow glow-two"></div>
       <div class="container hero-grid">
-        
-        <!-- Left Column: Introduction & Call-to-Action -->
         <div class="hero-content">
-          <div class="status-pill">
-            <span class="dot"></span> Welcome to my digital space • Open to Opportunities
-          </div>
+          <div class="status-pill"><span class="dot"></span> Available for work</div>
+          <p class="hero-kicker">Freelance Web Developer &amp; Software Engineer</p>
+          <h1 class="hero-title">Hi, I'm <span class="gradient-text" id="hero-name">Sahil Rohail</span></h1>
 
-          <p class="hero-welcome">Welcome - Glad you're here.</p>
-
-          <h1 class="hero-title">
-            Hi, I'm <span class="accent-text" id="hero-name">Sahil Rohail</span>
-          </h1>
-
-          <!-- Dynamic Typing Effect (Controlled via Portfolio.js) -->
-          <div class="typing-line">
+          <div class="typing-line" aria-live="polite">
             <span class="prompt">&gt;</span>
-            <span id="typed-role">Software Engineering Student</span>
+            <span id="typed-role">Frontend Web Developer</span>
             <span class="cursor">|</span>
           </div>
 
-          <p class="hero-bio" id="hero-bio">
-            <!-- Populated dynamically from Portfolio.js -->
-          </p>
+          <p class="hero-bio" id="hero-bio"></p>
 
-          <!-- Primary CTA Buttons -->
           <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">Explore Projects</a>
-            <a href="Sahil_Rohail_CV.pdf" download class="btn btn-outline">📄 Download CV</a>
-            <button type="button" id="copy-email-btn" class="btn btn-outline">
-              📋 <span id="hero-email-text">sahilrohail40@gmail.com</span>
-            </button>
+            <a href="#projects" class="btn btn-primary">View My Work</a>
+            <a href="#contact" class="btn btn-accent-outline">Hire Me</a>
+            <a href="Sahil_Rohail_CV.pdf" download class="btn btn-outline">Download CV</a>
+            <a href="https://github.com/sahilrohail" target="_blank" rel="noopener noreferrer" class="btn btn-github">GitHub</a>
           </div>
 
-          <!-- Social Media Links (Populated via Portfolio.js) -->
+          <!-- Quick skills -->
+          <div class="hero-skills" aria-label="Core skills">
+            <span>Java</span><span>OOP</span><span>HTML</span><span>CSS</span>
+            <span>JavaScript</span><span>Git &amp; GitHub</span><span>Responsive Design</span>
+          </div>
+
           <div class="social-row" id="hero-socials"></div>
         </div>
 
-        <!-- Right Column: Circular Profile Emblem -->
         <div class="hero-visual">
           <div class="emblem-wrapper">
+            <div class="glow-backdrop"></div>
             <div class="orbit-ring"></div>
             <div class="emblem-circle">
-              <img id="hero-image" src="Sahil_ROhail.png" alt="Sahil Rohail — Software Engineer" />
+              <img id="hero-image" src="Sahil_ROhail.png" alt="Sahil Rohail — Web Developer" />
             </div>
+            <div class="hero-badge badge-top">BS Software Engineering</div>
+            <div class="hero-badge badge-bottom">University of Sindh</div>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- ================= ABOUT SECTION ================= -->
-    <section class="section" id="about">
+    <!-- About -->
+    <section class="section alt-bg reveal" id="about">
       <div class="container about-grid">
-        
-        <!-- Left Column: Portrait Photo Card -->
         <div class="about-photo-card">
-          <img id="about-image" src="myPhoto.jpeg" alt="Sahil Rohail Portrait" />
-          <div class="photo-badge">Software Engineering Student</div>
+          <img id="about-image" src="myPhoto.jpeg" alt="Sahil Rohail" loading="lazy" decoding="async" />
+          <div class="photo-badge">BS Software Engineering — University of Sindh</div>
         </div>
 
-        <!-- Right Column: Biography & Highlights -->
         <div class="about-content">
           <span class="section-tag">ABOUT ME</span>
-          <h2 class="section-title">Turning Logic into Real-World Software</h2>
-          <p id="about-description" class="about-text">
-            <!-- Populated dynamically from Portfolio.js -->
-          </p>
+          <h2 class="section-title">Turning Ideas into Clean, Reliable Software &amp; Websites</h2>
+          <p id="about-description" class="about-text"></p>
+          <p id="about-goals" class="about-text"></p>
 
           <div class="info-cards">
-            <div class="info-box">
-              <h4>🎓 Education</h4>
-              <p>BS Software Engineering (University of Sindh)</p>
-            </div>
-            <div class="info-box">
-              <h4>💡 Core Focus</h4>
-              <p>Java OOP, Full-Stack Web, AI Tools & E-Commerce</p>
-            </div>
+            <div class="info-box"><h4>Education</h4><p>BS Software Engineering, University of Sindh</p></div>
+            <div class="info-box"><h4>Focus &amp; Goals</h4><p>Client Websites, Java OOP &amp; Problem Solving</p></div>
+            <div class="info-box"><h4>Core Craft</h4><p>Mobile-First Responsive UI &amp; Clean Code</p></div>
+            <div class="info-box"><h4>Client Approach</h4><p>Fast Turnaround &amp; Direct WhatsApp Support</p></div>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- ================= SKILLS SECTION ================= -->
-    <section class="section alt-bg" id="skills">
+    <!-- Skills -->
+    <section class="section reveal" id="skills">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">TECHNICAL ARSENAL</span>
-          <h2 class="section-title">Languages, Frameworks & Tools</h2>
+          <span class="section-tag">TECHNICAL SKILLS</span>
+          <h2 class="section-title">Technologies &amp; Tools I Work With</h2>
+          <p class="section-subtitle">Core programming foundations, frontend web technologies, and development tools I actively use.</p>
         </div>
-
-        <!-- Skill Cards (Rendered dynamically via Portfolio.js) -->
         <div class="skills-grid" id="skills-container"></div>
       </div>
     </section>
 
-    <!-- ================= PROJECTS SECTION ================= -->
-    <section class="section" id="projects">
+    <!-- Projects -->
+    <section class="section alt-bg reveal" id="projects">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">PORTFOLIO</span>
           <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">Filter by category to explore my Java OOP applications, frontend builds, and programming projects.</p>
         </div>
 
-        <!-- Category Filter Controls -->
-        <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter Projects">
+        <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter projects by category">
           <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
-          <button type="button" class="filter-btn" data-filter="fullstack">Full-Stack & Java</button>
-          <button type="button" class="filter-btn" data-filter="frontend">Frontend Web</button>
-          <button type="button" class="filter-btn" data-filter="ai">AI & Core Programming</button>
+          <button type="button" class="filter-btn" data-filter="java">Java &amp; OOP Projects</button>
+          <button type="button" class="filter-btn" data-filter="frontend">Frontend Web Development</button>
+          <button type="button" class="filter-btn" data-filter="ai">AI &amp; Programming Projects</button>
         </div>
 
-        <!-- Project Cards (Rendered dynamically via Portfolio.js) -->
         <div class="projects-grid" id="projects-container"></div>
       </div>
     </section>
 
-    <!-- ================= CONTACT SECTION ================= -->
-    <section class="section alt-bg" id="contact">
+    <!-- Journey -->
+    <section class="section reveal" id="journey">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">EDUCATION &amp; JOURNEY</span>
+          <h2 class="section-title">Academic Foundation &amp; Development Path</h2>
+          <p class="section-subtitle">My formal software engineering education and hands-on technical milestones.</p>
+        </div>
+        <div class="timeline" id="journey-container"></div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section alt-bg reveal" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">FREELANCE SERVICES</span>
+          <h2 class="section-title">Websites Built to Grow Your Business</h2>
+          <p class="section-subtitle">Custom, mobile-responsive websites with direct WhatsApp lead integration.</p>
+        </div>
+        <div class="services-grid" id="services-container"></div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="section reveal" id="process">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">HOW I WORK</span>
+          <h2 class="section-title">Simple 5-Step Project Process</h2>
+          <p class="section-subtitle">Clear communication from our first chat to launching your finished website.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-card"><span class="step-num">01</span><h3>Initial Discussion</h3><p>We discuss your business goals, target customers, and the exact type of website you need.</p></div>
+          <div class="process-card"><span class="step-num">02</span><h3>Requirements Gathering</h3><p>You share your business details, photos, menu or pricing, and preferred contact links.</p></div>
+          <div class="process-card"><span class="step-num">03</span><h3>Design &amp; Development</h3><p>I build a fast, modern, mobile-friendly website tailored to your brand identity.</p></div>
+          <div class="process-card"><span class="step-num">04</span><h3>Review &amp; Revisions</h3><p>You test the live preview on your phone and share feedback for any text or layout tweaks.</p></div>
+          <div class="process-card"><span class="step-num">05</span><h3>Final Delivery</h3><p>Your website goes live with full handover, Google Maps and WhatsApp links tested, and support.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section alt-bg reveal" id="contact">
       <div class="container contact-grid">
-        <div>
-          <span class="section-tag">GET IN TOUCH</span>
-          <h2 class="section-title">Let's Build Something Great Together</h2>
-          <p class="contact-sub">
-            Have a project idea, collaboration, or internship opportunity? Reach out directly via email or social media.
-          </p>
+        <div class="contact-info">
+          <span class="section-tag">CONTACT ME</span>
+          <h2 class="section-title">Let's Build Your Website Together</h2>
+          <p class="contact-sub">Ready to launch a website for your business or have a project question? Message me on WhatsApp, copy my email, or send a message using the form.</p>
+
+          <div class="contact-quick-actions">
+            <a class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" href="https://wa.me/923443273643?text=Hi%20Sahil,%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20website%20project.">Chat on WhatsApp</a>
+            <button type="button" id="copy-email-btn" class="btn btn-outline">Copy Email: <span id="contact-email-text">sahilrohail40@gmail.com</span></button>
+          </div>
 
           <div class="contact-details">
             <p><strong>Email:</strong> <a href="mailto:sahilrohail40@gmail.com">sahilrohail40@gmail.com</a></p>
-            <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/sahil-rohail" target="_blank" rel="noopener noreferrer">linkedin.com/in/sahil-rohail</a></p>
             <p><strong>GitHub:</strong> <a href="https://github.com/sahilrohail" target="_blank" rel="noopener noreferrer">github.com/sahilrohail</a></p>
-            <p><strong>X (Twitter):</strong> <a href="https://x.com/sahilrohail40" target="_blank" rel="noopener noreferrer">@sahilrohail40</a></p>
+            <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/sahil-rohail" target="_blank" rel="noopener noreferrer">linkedin.com/in/sahil-rohail</a></p>
           </div>
         </div>
 
-        <!-- Contact Form -->
-        <form class="contact-form" id="contact-form">
+        <form class="contact-form" id="contact-form" novalidate>
           <input type="hidden" name="access_key" value="44d14e02-e669-4f8a-bf8d-8566f671e413" />
-          <input type="text" name="name" placeholder="Your Name" aria-label="Your Name" required />
-          <input type="email" name="email" placeholder="Your Email" aria-label="Your Email" required />
-          <textarea name="message" rows="4" placeholder="Your Message..." aria-label="Your Message" required></textarea>
-          <button type="submit" class="btn btn-primary" id="submit-btn">Send Message</button>
+          <input type="hidden" name="subject" value="New Portfolio Inquiry — Sahil Rohail" />
+          <input type="checkbox" name="botcheck" class="hidden-honeypot" tabindex="-1" autocomplete="off" />
+
+          <div class="form-group">
+            <label for="sender-name">Your Name</label>
+            <input type="text" id="sender-name" name="name" placeholder="e.g. Ahmed Khan" required />
+          </div>
+          <div class="form-group">
+            <label for="sender-email">Your Email</label>
+            <input type="email" id="sender-email" name="email" placeholder="e.g. ahmed@business.com" required />
+          </div>
+          <div class="form-group">
+            <label for="sender-message">Project Details / Message</label>
+            <textarea id="sender-message" name="message" rows="4" placeholder="Tell me about the website or project you need..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="submit-btn">Send Message</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
   </main>
 
-  <!-- ================= FOOTER ================= -->
+  <!-- Footer -->
   <footer class="footer">
-    <div class="container footer-inner">
-      <p>© <span id="year"></span> Sahil Rohail. Built with HTML5, CSS3 & Vanilla JS.</p>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h3>Sahil Rohail</h3>
+        <p>Freelance Web Developer &amp; BS Software Engineering student building modern, high-converting websites.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <nav aria-label="Footer navigation">
+          <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+          <a href="#projects">Projects</a><a href="#services">Services</a><a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="footer-socials">
+        <h4>Connect</h4>
+        <div class="footer-social-list">
+          <a href="https://github.com/sahilrohail" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/sahil-rohail" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://wa.me/923443273643" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="mailto:sahilrohail40@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year"></span> Sahil Rohail. All rights reserved.</p>
+      <a href="#top" class="back-to-top">Back to Top</a>
     </div>
   </footer>
 
-  <!-- Clipboard Copy Toast Notification -->
-  <div id="toast" class="toast" role="status" aria-live="polite">Copied to clipboard!</div>
+  <!-- Project popup -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <button type="button" id="modal-close" class="modal-close" aria-label="Close preview">Close</button>
+      <span id="modal-category" class="section-tag">PROJECT</span>
+      <h3 id="modal-title">Project Title</h3>
+      <p id="modal-desc" class="modal-desc"></p>
+      <div id="modal-tech" class="tags"></div>
+      <div class="modal-actions">
+        <a id="modal-github" href="https://github.com/sahilrohail" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View GitHub Repository</a>
+        <a href="#contact" id="modal-inquire" class="btn btn-outline">Request Similar Build</a>
+      </div>
+    </div>
+  </div>
 
-  <!-- External JavaScript -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied!</div>
+
+  <a class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" href="https://wa.me/923443273643?text=Hi%20Sahil,%20I%20visited%20your%20portfolio%20and%20want%20to%20discuss%20a%20website.">
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.353.613 4.647 1.78 6.667L2.667 29.333l6.84-1.793A13.28 13.28 0 0 0 16.004 29.333c7.36 0 13.333-5.973 13.333-13.333S23.364 2.667 16.004 2.667zm0 24.44c-2.093 0-4.14-.56-5.933-1.627l-.427-.253-4.06 1.067 1.087-3.96-.28-.447A11.08 11.08 0 0 1 4.894 16c0-6.127 4.987-11.113 11.11-11.113 6.127 0 11.113 4.986 11.113 11.113 0 6.127-4.986 11.107-11.113 11.107zm6.093-8.32c-.333-.167-1.973-.973-2.28-1.087-.307-.113-.527-.167-.753.167-.22.333-.86 1.087-1.053 1.307-.193.22-.387.247-.72.08-.333-.167-1.407-.52-2.68-1.653-.993-.887-1.66-1.98-1.853-2.313-.193-.333-.02-.513.147-.68.147-.147.333-.387.5-.58.167-.193.22-.333.333-.553.113-.22.053-.413-.027-.58-.08-.167-.753-1.813-1.033-2.48-.273-.653-.547-.567-.753-.573-.193-.007-.413-.013-.64-.013s-.58.087-.887.413c-.307.333-1.167 1.14-1.167 2.78s1.193 3.227 1.36 3.447c.167.22 2.347 3.587 5.687 5.027.793.34 1.413.547 1.893.7.793.253 1.52.22 2.093.133.64-.093 1.973-.807 2.253-1.587.28-.78.28-1.447.193-1.587-.08-.14-.3-.22-.633-.387z"/></svg>
+  </a>
+
   <script src="Portfolio.js"></script>
 </body>
 </html>
